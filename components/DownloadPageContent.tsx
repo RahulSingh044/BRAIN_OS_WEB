@@ -1,0 +1,152 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowRight, Download, Laptop, Monitor, Terminal } from "lucide-react";
+
+const platforms = [
+  {
+    slug: "windows",
+    name: "Windows",
+    package: "Installer",
+    icon: Monitor,
+    steps: [
+      "Download the Brain OS installer when the verified release is published.",
+      "Run the installer and follow the prompts.",
+      "Open Brain OS from the Start menu.",
+    ],
+    note: "If Brain OS is already running, open it from the system tray.",
+  },
+  {
+    slug: "mac",
+    name: "macOS",
+    package: "Desktop app",
+    icon: Laptop,
+    steps: [
+      "Download the signed Brain OS build for your Mac when it is published.",
+      "Follow the install instructions included with that release.",
+      "Launch Brain OS and complete the first-run setup.",
+    ],
+    note: "Supported macOS versions and package details will be listed with the build.",
+  },
+  {
+    slug: "linux",
+    name: "Linux",
+    package: "AppImage",
+    icon: Terminal,
+    steps: [
+      "Save the Brain OS AppImage somewhere you plan to keep it.",
+      "In your file manager, open its properties and allow execution under permissions.",
+      "Open the AppImage to launch Brain OS.",
+    ],
+    note: "If Brain OS is already running in the background, open it from the system tray.",
+  },
+];
+
+export default function DownloadPageContent() {
+  const [selectedSlug, setSelectedSlug] = useState<(typeof platforms)[number]["slug"]>("windows");
+  const selectedPlatform = platforms.find(({ slug }) => slug === selectedSlug) ?? platforms[0];
+  const SelectedIcon = selectedPlatform.icon;
+
+  useEffect(() => {
+    const selectFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const platformHash = hash === "macos" ? "mac" : hash;
+      const platform = platforms.find(({ slug }) => slug === platformHash);
+      if (!platform) return;
+
+      setSelectedSlug(platform.slug);
+      window.setTimeout(() => {
+        document.getElementById(platform.slug)?.scrollIntoView({ block: "start" });
+      }, 50);
+    };
+
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
+
+  return (
+    <main className="min-h-screen bg-[#0a0a08] px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-12 md:pt-40">
+      <div className="mx-auto max-w-7xl">
+        <header className="grid items-end gap-10 border-b border-zinc-800 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:pb-16">
+          <div>
+            <p className="mb-6 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">BRAIN OS / DOWNLOADS</p>
+            <h1 className="max-w-4xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-7xl">Your memory.<br /><span className="text-[#e6ff6a]">Your machine.</span></h1>
+          </div>
+          <p className="max-w-lg pb-1 text-base leading-7 text-zinc-400 sm:text-lg">Find the latest Brain OS release, download for your platform, and follow the setup steps. Verified desktop builds are still in preparation.</p>
+        </header>
+
+        <nav aria-label="Select platform" className="sticky top-[72px] z-20 -mx-6 border-b border-zinc-800 bg-[#0a0a08]/95 px-6 py-3 backdrop-blur md:-mx-12 md:px-12">
+          <div role="tablist" aria-label="Platform releases" className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto">
+            <span className="mr-2 shrink-0 text-[10px] font-mono uppercase tracking-widest text-zinc-600">Platform</span>
+            {platforms.map(({ slug, name, icon: Icon }) => <button key={slug} id={`tab-${slug}`} type="button" role="tab" aria-selected={selectedSlug === slug} aria-controls="platform-release-panel" onClick={() => { setSelectedSlug(slug); window.history.replaceState(null, "", `#${slug}`); }} className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition ${selectedSlug === slug ? "border-[#e6ff6a]/60 bg-[#e6ff6a]/10 text-[#e6ff6a]" : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"}`}><Icon aria-hidden="true" className="h-3.5 w-3.5" />{name}</button>)}
+          </div>
+        </nav>
+
+        <div id="platform-release-panel" role="tabpanel" aria-labelledby={`tab-${selectedSlug}`} className="scroll-mt-32">
+        <section aria-labelledby="latest-release-heading" className="py-12 lg:py-16">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">LATEST RELEASE / STABLE</p>
+              <h2 id="latest-release-heading" className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Latest release</h2>
+            </div>
+            <span className="rounded-full border border-zinc-700 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-zinc-400">Coming soon</span>
+          </div>
+          <div className="rounded-2xl border border-zinc-800 bg-[#11110f] p-5 sm:p-8">
+            <div className="mb-6 flex flex-col justify-between gap-3 border-b border-zinc-800 pb-6 sm:flex-row sm:items-center">
+              <div>
+              <p className="text-xl font-semibold text-white">No public {selectedPlatform.name} release yet</p>
+                <p className="mt-1 text-sm text-zinc-500">Version and release date will appear here when the first verified build is published.</p>
+              </div>
+              <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1"><SelectedIcon aria-hidden="true" className="h-5 w-5 text-zinc-500" /><span className="text-xs text-zinc-500">{selectedPlatform.package}</span></div>
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-5 text-zinc-500">There is no installer to download for this platform yet.</p>
+              <div className="flex items-center gap-4">
+                <a href={`#${selectedSlug}`} className="shrink-0 text-xs font-medium text-[#e6ff6a] hover:text-white">Setup instructions <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>
+                <button type="button" disabled className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg bg-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-500"><Download className="h-3.5 w-3.5" /> Download unavailable</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="release-history" aria-labelledby="release-history-heading" className="scroll-mt-32 border-t border-zinc-800 pb-12 lg:pb-16">
+          <div className="mb-6">
+            <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-zinc-500">RELEASES / {selectedPlatform.name.toUpperCase()}</p>
+            <h2 id="release-history-heading" className="text-3xl font-semibold tracking-tight text-white">All {selectedPlatform.name} releases</h2>
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-zinc-800">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-[#11110f] text-[10px] font-mono uppercase tracking-widest text-zinc-500"><tr><th className="px-5 py-4 font-medium">Version</th><th className="px-5 py-4 font-medium">Release date</th><th className="px-5 py-4 font-medium">Package</th><th className="px-5 py-4 font-medium">Download</th></tr></thead>
+              <tbody><tr className="border-t border-zinc-800 bg-[#0d0d0b]"><td colSpan={4} className="px-5 py-8 text-center text-sm text-zinc-500">No {selectedPlatform.name} releases have been published yet.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+
+        <section className="grid gap-5 border-t border-zinc-800 py-10 sm:grid-cols-[0.8fr_1.2fr] sm:items-center">
+          <div><p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">SYSTEM REQUIREMENTS</p><h2 className="mt-2 text-xl font-semibold text-white">What you&apos;ll need</h2></div>
+          <p className="text-sm leading-6 text-zinc-400">A 64-bit desktop with a dual-core processor, at least 2 GB RAM (4 GB recommended), and about 200-300 MB of storage. Supported operating system versions will be listed with each release.</p>
+        </section>
+
+        <section aria-labelledby="setup-guides-heading" className="border-t border-zinc-800 pt-12 lg:pt-16">
+          <div className="mb-8">
+            <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-zinc-500">INSTALL / {selectedPlatform.name.toUpperCase()}</p>
+            <h2 id="setup-guides-heading" className="text-3xl font-semibold tracking-tight text-white">Set up on {selectedPlatform.name}</h2>
+          </div>
+          <article id={selectedSlug} className="scroll-mt-32 rounded-2xl border border-zinc-800 bg-[#11110f] p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6ff6a]/10 text-[#e6ff6a]"><SelectedIcon className="h-5 w-5" /></span><div><h3 className="text-xl font-semibold text-white">{selectedPlatform.name}</h3><p className="text-xs text-zinc-500">{selectedPlatform.package}</p></div></div><span className="rounded-full border border-zinc-700 px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">Download coming soon</span></div>
+            <ol className="grid gap-4 pt-5 md:grid-cols-3">{selectedPlatform.steps.map((step, index) => <li key={step} className="flex gap-3 text-sm leading-6 text-zinc-400"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-semibold text-[#e6ff6a]">{index + 1}</span>{step}</li>)}</ol>
+            <p className="mt-5 border-t border-zinc-800 pt-4 text-xs leading-5 text-zinc-500">{selectedPlatform.note}</p>
+          </article>
+        </section>
+
+        <section className="mt-12 grid gap-5 border-t border-zinc-800 pt-8 sm:grid-cols-2 sm:items-center">
+          <div><p className="text-sm font-medium text-zinc-200">Before using personal data</p><p className="mt-1 text-sm leading-6 text-zinc-500">Review the system requirements and what Brain OS records and sends.</p></div>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium sm:justify-end"><Link href="/docs#getting-started" className="text-[#e6ff6a] underline decoration-[#e6ff6a]/40 underline-offset-4 hover:text-white">Getting started</Link><Link href="/docs#privacy" className="text-[#e6ff6a] underline decoration-[#e6ff6a]/40 underline-offset-4 hover:text-white">Privacy guide</Link></div>
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -35,41 +35,76 @@ const TerminalSpinner = () => {
 };
 
 export default function InstantRecallSection() {
+  const examples = [
+    {
+      query: 'What was that local database config string I had in the terminal on Tuesday?',
+      response: 'I found a PostgreSQL connection string in your terminal history from Tuesday at 2:44 PM.',
+      source: 'zsh session - ~/.config/postgres/dev.env',
+      time: 'Tuesday, 2:44 PM',
+      label: 'RETRIEVED FROM TERMINAL CAPTURE',
+      related: 'Related: Brave tab - PostgreSQL SSL connection parameters reference, Tuesday at 2:40 PM.',
+      match: '98% MATCH',
+      code: 'DATABASE_URL="postgres://postgres:root_pass_air_99@127.0.0.1:5432/brainos_db?sslmode=disable"',
+    },
+    {
+      query: 'Find the notes from my product brainstorm about making onboarding feel effortless.',
+      response: 'Your onboarding brainstorm has a three step welcome flow and a note about removing setup friction.',
+      source: 'Notion export - Product / First run experience',
+      time: 'Monday, 11:18 AM',
+      label: 'RETRIEVED FROM BRAINSTORM NOTES',
+      related: 'Related: Figma tab - Welcome flow concepts, Monday at 11:32 AM.',
+      match: '95% MATCH',
+      code: 'welcome_flow = ["show value", "connect workspace", "first small win"]',
+    },
+    {
+      query: 'Which article explained the cache invalidation bug I was debugging last week?',
+      response: 'A browser tab on cache invalidation matched the issue in your app logs from last week.',
+      source: 'Chrome history - Cache invalidation patterns',
+      time: 'Thursday, 4:07 PM',
+      label: 'RETRIEVED FROM BROWSER CAPTURE',
+      related: 'Related: VS Code - cache/store.ts, edited Thursday at 4:21 PM.',
+      match: '93% MATCH',
+      code: 'invalidateCache(key) → refreshView(key) → persistSnapshot()',
+    },
+  ];
   const [copied, setCopied] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('What was that local database config string I had in the terminal on Tuesday?');
+  const [queryIndex, setQueryIndex] = useState(0);
+  const [searchQuery, setSearchQuery] = useState(examples[0].query);
+  const [visibleQuery, setVisibleQuery] = useState(examples[0].query);
   const [searchStep, setSearchStep] = useState(0);
   const [loadingText, setLoadingText] = useState("");
+  const activeExample = examples[queryIndex];
 
   const handleCopy = () => {
-    navigator.clipboard.writeText('DATABASE_URL="postgres://postgres:root_pass_air_99@127.0.0.1:5432/brainos_db?sslmode=disable"');
+    navigator.clipboard.writeText(activeExample.code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSearch = () => {
     if (searchStep > 0) return;
+    const nextIndex = (queryIndex + 1) % examples.length;
+    const nextExample = examples[nextIndex];
+    setQueryIndex(nextIndex);
+    setSearchQuery(nextExample.query);
+    setVisibleQuery('');
     setSearchStep(1);
-    setLoadingText("Understanding query...");
-    
-    setTimeout(() => {
-      setLoadingText("Searching across all channels...");
-    }, 800);
+    setLoadingText("Typing query...");
 
-    setTimeout(() => {
-      setLoadingText("Ranking results...");
-    }, 1600);
-
-    setTimeout(() => {
-      setSearchStep(2); // Show first typewriter AND fade up static blocks
-    }, 2400);
-
-    setTimeout(() => {
-      setSearchStep(4); // Show second typewriter (after step 2 finishes typing and fading in)
-    }, 3600);
-    
-    setTimeout(() => {
-      setSearchStep(0); // Reset after done so they can play again
-    }, 9000);
+    let character = 0;
+    const typeInterval = setInterval(() => {
+      character += 1;
+      setVisibleQuery(nextExample.query.slice(0, character));
+      if (character >= nextExample.query.length) {
+        clearInterval(typeInterval);
+        setLoadingText("Understanding query...");
+        setTimeout(() => setLoadingText("Searching across all channels..."), 500);
+        setTimeout(() => setLoadingText("Ranking results..."), 1200);
+        setTimeout(() => setSearchStep(2), 1900);
+        setTimeout(() => setSearchStep(4), 3100);
+        setTimeout(() => setSearchStep(0), 8500);
+      }
+    }, 18);
   };
 
   return (
@@ -126,7 +161,7 @@ export default function InstantRecallSection() {
             </button>
             <input
               type="text"
-              value={searchQuery}
+              value={visibleQuery || (searchStep === 0 ? searchQuery : '')}
               readOnly
               placeholder="Ask a question about your files..."
               onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
@@ -160,25 +195,25 @@ export default function InstantRecallSection() {
                 {/* Result Meta */}
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[11px] font-mono tracking-wider text-lime-400 font-semibold uppercase min-h-4">
-                    <TypewriterText text="RETRIEVED FROM TERMINAL CAPTURE" show={searchStep >= 2} speed={30} isStatic={searchStep === 0} />
+                    <TypewriterText text={activeExample.label} show={searchStep >= 2} speed={30} isStatic={searchStep === 0} />
                   </span>
                   <span className={`text-[11px] font-mono tracking-widest text-neutral-500 bg-neutral-900 px-2.5 py-1 rounded border border-neutral-800 transition-all duration-700 ease-out ${searchStep === 0 || searchStep >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                    98% MATCH
+                    {activeExample.match}
                   </span>
                 </div>
 
                 {/* AI Response Snippet */}
                 <div className={`mb-6 text-sm text-neutral-300 leading-relaxed font-sans transition-all duration-700 ease-out delay-150 ${searchStep === 0 || searchStep >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-                  I found a PostgreSQL connection string in your terminal history from Tuesday at 2:44 PM.
+                  {activeExample.response}
                 </div>
 
                 {/* Session Info */}
                 <div className={`mb-4 transition-all duration-700 ease-out delay-300 ${searchStep === 0 || searchStep >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
                   <div className="text-sm font-mono text-neutral-200 font-medium">
-                    zsh session - ~/.config/postgres/dev.env
+                    {activeExample.source}
                   </div>
                   <div className="text-xs text-neutral-500 font-mono mt-0.5">
-                    Tuesday, 2:44 PM
+                    {activeExample.time}
                   </div>
                 </div>
 
@@ -194,9 +229,7 @@ export default function InstantRecallSection() {
                     </button>
                   </div>
                   <div className="leading-relaxed">
-                    <span className="text-purple-400">DATABASE_URL</span>
-                    <span className="text-neutral-400">=</span>
-                    <span className="text-lime-300">"postgres://postgres:root_pass_air_99@127.0.0.1:5432/brainos_db?sslmode=disable"</span>
+                    <span className="text-lime-300">{activeExample.code}</span>
                   </div>
                 </div>
               </div>
@@ -205,7 +238,7 @@ export default function InstantRecallSection() {
               <div className={`mt-6 pt-4 border-t border-neutral-900 flex items-center gap-2 text-xs text-neutral-400 font-mono min-h-10 transition-all duration-500 ${searchStep === 0 || searchStep >= 4 ? 'opacity-100' : 'opacity-0'}`}>
                 <div className={searchStep === 0 || searchStep >= 4 ? 'opacity-100' : 'opacity-0'}>
                   <Terminal className="w-3.5 h-3.5 text-lime-400 shrink-0 inline mr-2" />
-                  <TypewriterText text="Related: Brave tab - PostgreSQL SSL connection parameters reference, Tuesday at 2:40 PM." show={searchStep >= 4} speed={25} isStatic={searchStep === 0} />
+                  <TypewriterText text={activeExample.related} show={searchStep >= 4} speed={25} isStatic={searchStep === 0} />
                 </div>
               </div>
             </div>

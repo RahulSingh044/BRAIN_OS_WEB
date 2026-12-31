@@ -26,7 +26,7 @@ export default function About() {
           </Link>
 
           <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
-            ABOUT / TEAM RND
+            ABOUT / ORBIT STUDIOS
           </p>
           <h1 className="max-w-5xl text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl">
             We build tools that{" "}
@@ -36,7 +36,7 @@ export default function About() {
           </h1>
           <div className="mt-10 grid gap-6 border-t border-zinc-800 pt-7 sm:grid-cols-2">
             <p className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Team RND is a research and development team exploring practical
+              Orbit Studios is a research and development team exploring practical
               ways to make computing more personal, contextual, and useful.
             </p>
             <p className="max-w-xl text-sm leading-relaxed text-zinc-500 sm:justify-self-end sm:text-base">
@@ -129,7 +129,7 @@ export default function About() {
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-end">
           <div>
             <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
-              03 / TEAM RND
+              03 / ORBIT STUDIOS
             </p>
             <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Research.
@@ -148,7 +148,7 @@ export default function About() {
               href="/contact"
               className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#e6ff6a] px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-lime-300"
             >
-              Contact Team RND
+              Contact Orbit Studios
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>

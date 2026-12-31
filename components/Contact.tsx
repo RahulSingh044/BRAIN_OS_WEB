@@ -73,7 +73,7 @@ export default function Contact() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <section className="lg:col-span-5">
             <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
-              CONTACT / TEAM RND
+              CONTACT / ORBIT STUDIOS
             </p>
             <h1 className="max-w-xl text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
               Get in touch.
@@ -90,21 +90,12 @@ export default function Contact() {
                 BUILDING INDEPENDENTLY
               </p>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
-                Team RND is building tools for better personal knowledge and
+                Orbit Studios is building tools for better personal knowledge and
                 computing.
               </p>
             </div>
 
             <div className="mt-8 flex flex-col items-start gap-4">
-              <a
-                href="https://github.com/RahulSingh044/BRAIN_OS_WEB"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-[#e6ff6a]"
-              >
-                GitHub
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
               <a
                 href={`mailto:${email}`}
                 className="inline-flex items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-[#e6ff6a]"

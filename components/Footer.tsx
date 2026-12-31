@@ -27,7 +27,7 @@ export default function BrainOSFooter() {
 
           {/* Download Link */}
           <Link
-            href="/#download"
+            href="/download"
             className="inline-flex items-center space-x-2 text-black font-semibold text-base group hover:opacity-75 transition-opacity pt-2"
           >
             <span>Download Brain OS</span>
@@ -53,7 +53,7 @@ export default function BrainOSFooter() {
               </li>
               <li>
                 <Link
-                  href="/#desktop-app"
+                  href="/download#windows"
                   className="hover:underline hover:opacity-100 opacity-90 transition-opacity"
                 >
                   Desktop App
@@ -67,14 +67,14 @@ export default function BrainOSFooter() {
                   Chrome Extension
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <a
                   href="#pricing"
                   className="hover:underline hover:opacity-100 opacity-90 transition-opacity"
                 >
                   Pricing
                 </a>
-              </li>
+              </li> */}
             </ul>
           </div>
 
@@ -86,7 +86,7 @@ export default function BrainOSFooter() {
             <ul className="flex flex-col space-y-3 text-sm font-medium">
               <li>
                 <a
-                  href="/getting-started"
+                  href="/docs"
                   className="hover:underline hover:opacity-100 opacity-90 transition-opacity"
                 >
                   Getting started
@@ -129,13 +129,13 @@ export default function BrainOSFooter() {
           <p>© {new Date().getFullYear()} Brain OS</p>
           <div className="flex items-center space-x-6">
             <a
-              href="#privacy-policy"
+              href="/privacy"
               className="hover:underline hover:text-black transition-colors"
             >
               Privacy policy
             </a>
             <a
-              href="#terms"
+              href="/terms"
               className="hover:underline hover:text-black transition-colors"
             >
               Terms of use

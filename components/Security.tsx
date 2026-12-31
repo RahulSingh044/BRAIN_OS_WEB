@@ -45,7 +45,7 @@ export default function App() {
     {
       icon: <Lock className="w-6 h-6 text-[#e6ff6a]" />,
       title: "Zero product telemetry",
-      description: "Brain OS is built for extreme privacy. There are no tracking scripts, usage analytics, or hidden telemetry endpoints. Your activity remains entirely your own."
+      description: "Captured activity is stored locally. Optional AI tasks send selected context to the provider you configure, and Brain OS does not add product analytics."
     },
     {
       icon: <Cpu className="w-6 h-6 text-[#e6ff6a]" />,

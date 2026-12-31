@@ -73,17 +73,8 @@ export default function FAQ() {
         <section
             id="faq"
             aria-labelledby="faq-heading"
-            className="w-full scroll-mt-24 bg-[#11110f] px-6 pb-20 pt-32 font-sans text-zinc-100 md:px-16 md:pt-36 lg:px-24"
+            className="w-full scroll-mt-24 bg-[#11110f] px-6 pb-20 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-16 md:pt-36 lg:px-24"
         >
-            <div className="mx-auto w-full max-w-7xl">
-                <Link
-                    href="/"
-                    className="mb-12 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-                >
-                    <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-                    Back to Brain OS
-                </Link>
-            </div>
             <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-5 lg:gap-16 translate-y-8">
                 <div className="lg:col-span-2">
                     <p className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">
