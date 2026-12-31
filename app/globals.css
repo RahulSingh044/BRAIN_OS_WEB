@@ -102,9 +102,35 @@ body {
   }
 }
 
-/* Hide the native cursor everywhere */
-*,
-*::before,
-*::after {
-  cursor: none !important;
+/* Show the custom cursor only while a mouse or trackpad is in use. */
+.custom-cursor-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease;
+}
+
+body.mouse-input .custom-cursor-layer {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:not(.touch-input) *,
+  body:not(.touch-input) *::before,
+  body:not(.touch-input) *::after {
+    cursor: none !important;
+  }
+}
+
+body.touch-input,
+body.touch-input *,
+body.touch-input *::before,
+body.touch-input *::after {
+  cursor: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-layer {
+    transition: none;
+  }
 }

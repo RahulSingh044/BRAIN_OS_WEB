@@ -52,7 +52,15 @@
     const trailPositions = useRef(Array(TRAIL_LENGTH).fill({ x: 0, y: 0 }));
 
     useEffect(() => {
-        document.body.style.cursor = "none";
+        const setPointerMode = (pointerType: string) => {
+        if (pointerType === "mouse") {
+            document.body.classList.add("mouse-input");
+            document.body.classList.remove("touch-input");
+        } else {
+            document.body.classList.remove("mouse-input");
+            document.body.classList.add("touch-input");
+        }
+        };
 
         const updateMousePosition = (e: MouseEvent | DragEvent) => {
         // Some browsers report 0,0 at the end of a drag event, so we ignore it to prevent the cursor from jumping to top-left
@@ -60,6 +68,16 @@
             return;
         }
         mouse.current = { x: e.clientX, y: e.clientY };
+        };
+
+        const handlePointerMove = (e: PointerEvent) => {
+        setPointerMode(e.pointerType);
+        if (e.pointerType === "mouse") updateMousePosition(e);
+        };
+
+        const handlePointerDown = (e: PointerEvent) => {
+        setPointerMode(e.pointerType);
+        if (e.pointerType === "mouse") setIsClicking(true);
         };
 
         const handleMouseDown = () => setIsClicking(true);
@@ -78,6 +96,9 @@
         const handleDragEnd = () => setIsDragging(false);
 
         // Standard mouse events
+        window.addEventListener("pointermove", handlePointerMove);
+        window.addEventListener("pointerdown", handlePointerDown);
+        window.addEventListener("pointerup", handleMouseUp);
         window.addEventListener("mousemove", updateMousePosition);
         window.addEventListener("mousedown", handleMouseDown);
         window.addEventListener("mouseup", handleMouseUp);
@@ -128,7 +149,10 @@
         render();
 
         return () => {
-        document.body.style.cursor = "auto";
+        document.body.classList.remove("mouse-input", "touch-input");
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerdown", handlePointerDown);
+        window.removeEventListener("pointerup", handleMouseUp);
         window.removeEventListener("mousemove", updateMousePosition);
         window.removeEventListener("mousedown", handleMouseDown);
         window.removeEventListener("mouseup", handleMouseUp);
@@ -143,7 +167,7 @@
 
     return (
         <>
-        <div className="pointer-events-none fixed top-0 left-0 z-[9999] w-0 h-0 text-[#d4ff00]">
+        <div className="custom-cursor-layer pointer-events-none fixed top-0 left-0 z-[9999] w-0 h-0 text-[#d4ff00]">
             {/* Trail */}
             {Array.from({ length: TRAIL_LENGTH }).map((_, i) => {
             if (i === 0) return null;
