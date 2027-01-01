@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Brain OS",
-  description: "Get in touch with Orbit Studios, the team behind Brain OS.",
-};
+export const metadata = pageMetadata(
+  "Contact Orbit Studios",
+  "Contact Orbit Studios with questions, feedback, or support requests about Brain OS, the private desktop knowledge assistant.",
+  "/contact",
+);
 
 export default function ContactPage() {
   return (

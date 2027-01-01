@@ -1,5 +1,4 @@
-import { ArrowLeft, Plus } from "lucide-react";
-import Link from "next/link";
+import { Plus } from "lucide-react";
 
 const faqItems = [
     {
@@ -68,7 +67,7 @@ const faqItems = [
     },
 ];
 
-export default function FAQ() {
+export default function FAQ({ pageTitle = false }: { pageTitle?: boolean }) {
     return (
         <section
             id="faq"
@@ -77,6 +76,11 @@ export default function FAQ() {
         >
             <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-5 lg:gap-16 translate-y-8">
                 <div className="lg:col-span-2">
+                    {pageTitle && (
+                        <h1 className="mb-4 max-w-lg text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
+                            Brain OS FAQ
+                        </h1>
+                    )}
                     <p className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">
                         FAQ
                     </p>

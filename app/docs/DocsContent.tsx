@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ChevronRight, Search } from "lucide-react";
 
 export type DocumentationFile = {
@@ -85,12 +85,62 @@ function MarkdownBody({ doc, docs }: { doc: DocumentationFile; docs: Documentati
 }
 
 export default function DocsContent({ docs }: { docs: DocumentationFile[] }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [openDocs, setOpenDocs] = useState(() => new Set(docs.map((doc) => doc.slug)));
+  const [activeId, setActiveId] = useState(docs[0]?.slug ?? "");
+  const [readingProgress, setReadingProgress] = useState(0);
   const navigation = useMemo(() => docs.map((doc) => ({ doc, sections: sectionsFor(doc) })).filter(({ doc, sections }) => {
     const needle = query.trim().toLowerCase();
     return !needle || doc.title.toLowerCase().includes(needle) || sections.some((section) => section.title.toLowerCase().includes(needle));
   }), [docs, query]);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateActiveSection = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const content = contentRef.current;
+        if (content) {
+          const bounds = content.getBoundingClientRect();
+          const progress = (window.innerHeight - bounds.top) / Math.max(bounds.height, 1);
+          setReadingProgress(Math.max(0, Math.min(100, progress * 100)));
+        }
+        const headings = docs.flatMap((doc) => [
+          { id: doc.slug, element: document.getElementById(doc.slug) },
+          ...sectionsFor(doc).map((section) => ({ id: section.id, element: document.getElementById(section.id) })),
+        ]).filter((item): item is { id: string; element: HTMLElement } => item.element instanceof HTMLElement);
+        const threshold = 150;
+        const current = headings.filter(({ element }) => element.getBoundingClientRect().top <= threshold).at(-1);
+        if (current) setActiveId(current.id);
+        else if (headings[0]) setActiveId(headings[0].id);
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [docs]);
+
+  useEffect(() => {
+    const navigationElement = navigationRef.current;
+    const activeLink = navigationElement?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!navigationElement || !activeLink) return;
+
+    const navBounds = navigationElement.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      navigationElement.scrollTop -= navBounds.top - linkBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      navigationElement.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }, [activeId, navigation]);
 
   const toggleDoc = (slug: string) => setOpenDocs((current) => {
     const next = new Set(current);
@@ -98,34 +148,44 @@ export default function DocsContent({ docs }: { docs: DocumentationFile[] }) {
     return next;
   });
 
-  return <div className="mx-auto max-w-[1440px]">
-    <div className="mb-10 max-w-3xl">
-      <div className="mb-3 flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#607800]"><BookOpen className="h-4 w-4" /> BrainOS documentation</div>
+  return <div ref={contentRef} className="mx-auto max-w-[1440px]">
+    <div className="fixed inset-x-0 top-[68px] z-40 h-0.5 bg-neutral-950/5" role="progressbar" aria-label="Documentation reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(readingProgress)}>
+      <div className="h-full bg-[#91ad35] transition-[width] duration-150" style={{ width: `${readingProgress}%` }} />
+    </div>
+    <div className="mb-12 max-w-3xl border-b border-neutral-200/80 pb-9">
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#dce6b9] bg-[#f0f4e2] px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#607800]"><BookOpen className="h-3.5 w-3.5" /> BrainOS documentation</div>
       <h1 className="text-4xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">Guides for your workspace.</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-600">Setup, everyday workflows, AI configuration, privacy, and troubleshooting in one place.</p>
     </div>
 
     <div className="grid gap-10 lg:grid-cols-[270px_minmax(0,760px)] lg:gap-16">
-      <aside className="self-start lg:sticky lg:top-24">
-        <label className="relative mb-5 block">
+      <aside className="self-start rounded-2xl border border-neutral-200/80 bg-white/75 p-3 shadow-[0_8px_30px_rgba(35,42,16,0.04)] backdrop-blur-sm lg:sticky lg:top-24">
+        <div className="mb-3 flex items-center justify-between px-2 pt-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-neutral-500">On this page</span>
+          <span className="text-[11px] tabular-nums text-neutral-400">{docs.length} guides</span>
+        </div>
+        <label className="relative mb-4 block">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search documentation" aria-label="Search documentation" className="w-full rounded-lg border border-neutral-200 bg-white py-2.5 pl-9 pr-3 text-sm text-neutral-800 outline-none transition focus:border-[#9bb83d] focus:ring-2 focus:ring-[#d5e3a0]" />
         </label>
-        <nav aria-label="Documentation sections" className="max-h-[65vh] space-y-1 overflow-y-auto pr-2">
+        <nav ref={navigationRef} aria-label="Documentation sections" className="max-h-[65vh] space-y-1 overflow-y-auto pr-1">
           {navigation.map(({ doc, sections }) => <div key={doc.slug}>
             <div className="flex items-center rounded-md hover:bg-white">
-              <a href={`#${doc.slug}`} className="min-w-0 flex-1 px-3 py-2 text-sm font-semibold text-neutral-800 hover:text-[#587000]">{doc.title}</a>
+              <a href={`#${doc.slug}`} aria-current={activeId === doc.slug ? "location" : undefined} className={`min-w-0 flex-1 rounded-md px-3 py-2 text-sm font-semibold transition ${activeId === doc.slug ? "bg-[#edf2dc] text-[#496000]" : "text-neutral-800 hover:text-[#587000]"}`}>{doc.title}</a>
               <button onClick={() => toggleDoc(doc.slug)} aria-label={`${openDocs.has(doc.slug) ? "Collapse" : "Expand"} ${doc.title}`} className="rounded p-2 text-neutral-500 hover:text-neutral-950">{openDocs.has(doc.slug) ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>
             </div>
-            {openDocs.has(doc.slug) && <div className="mb-2 ml-3 border-l border-neutral-200 pl-2">{sections.filter((section) => !query || section.title.toLowerCase().includes(query.toLowerCase()) || doc.title.toLowerCase().includes(query.toLowerCase())).map((section) => <a key={section.id} href={`#${section.id}`} className={`block rounded-md py-1.5 pr-2 text-[13px] leading-5 text-neutral-500 transition hover:bg-white hover:text-neutral-950 ${section.level === 3 ? "pl-5" : "pl-3"}`}>{section.title}</a>)}</div>}
+            {openDocs.has(doc.slug) && <div className="mb-2 ml-3 border-l border-neutral-200 pl-2">{sections.filter((section) => !query || section.title.toLowerCase().includes(query.toLowerCase()) || doc.title.toLowerCase().includes(query.toLowerCase())).map((section) => <a key={section.id} href={`#${section.id}`} aria-current={activeId === section.id ? "location" : undefined} className={`block rounded-md py-1.5 pr-2 text-[13px] leading-5 transition ${section.level === 3 ? "pl-5" : "pl-3"} ${activeId === section.id ? "bg-[#edf2dc] font-semibold text-[#496000]" : "text-neutral-500 hover:bg-white hover:text-neutral-950"}`}>{section.title}</a>)}</div>}
           </div>)}
           {navigation.length === 0 && <p className="px-3 py-3 text-sm text-neutral-500">No matching sections.</p>}
         </nav>
       </aside>
 
-      <div className="min-w-0">
-        {docs.map((doc) => <article key={doc.slug} id={doc.slug} className="scroll-mt-28 border-b border-neutral-200 pb-12 first:pt-1">
-          <h2 className="mb-5 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">{doc.title}</h2>
+      <div className="min-w-0 space-y-6">
+        {docs.map((doc, docIndex) => <article key={doc.slug} id={doc.slug} className="scroll-mt-28 rounded-2xl border border-neutral-200/80 bg-white px-6 py-8 shadow-[0_10px_36px_rgba(35,42,16,0.035)] sm:px-10 sm:py-10">
+          <div className="mb-8 border-b border-neutral-100 pb-6">
+            <p className="mb-2 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#718b1d]">Guide {String(docIndex + 1).padStart(2, "0")}</p>
+            <h2 className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">{doc.title}</h2>
+          </div>
           <MarkdownBody doc={doc} docs={docs} />
         </article>)}
       </div>

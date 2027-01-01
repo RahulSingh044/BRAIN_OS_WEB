@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import About from "@/components/About";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Orbit Studios | Brain OS",
-  description:
-    "Learn about Orbit Studios, the team behind Brain OS, and our work exploring personal knowledge systems, local AI, and contextual computing.",
-};
+export const metadata = pageMetadata(
+  "About Orbit Studios",
+  "Meet Orbit Studios and learn why we are building Brain OS: a private personal knowledge system that connects your digital work with local-first AI.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (

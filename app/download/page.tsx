@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadPageContent from "@/components/DownloadPageContent";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Download Brain OS | Orbit Studios",
-  description: "See Brain OS desktop availability for Windows, macOS, and Linux, and get ready for release.",
-};
+export const metadata = pageMetadata(
+  "Download for Windows, macOS, and Linux",
+  "Check Brain OS desktop availability, system requirements, and setup guidance for Windows, macOS, and Linux. Verified releases will be listed here.",
+  "/download",
+);
 
 export default function DownloadPage() {
   return (
