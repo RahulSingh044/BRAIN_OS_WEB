@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = "1ZkTTkh4xkQAwxIMT1bO5GXFNyq-V4HqcAQlYQOeAKPU";
+﻿const SPREADSHEET_ID = "1ZkTTkh4xkQAwxIMT1bO5GXFNyq-V4HqcAQlYQOeAKPU";
 const SHEET_NAME = "Brain OS pre-registration";
 
 function doPost(event) {
