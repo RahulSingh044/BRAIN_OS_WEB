@@ -30,7 +30,7 @@ export default function DocsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#f7f8f3] px-4 pb-20 pt-28 text-neutral-950 sm:px-6 md:px-10 lg:px-14">
+      <main className="min-h-screen bg-brand-paper px-4 pb-20 pt-28 text-neutral-950 sm:px-6 md:px-10 lg:px-14">
         <DocsContent docs={docs} />
       </main>
       <BrainOSFooter />

@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
           BRAIN OS
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ fontSize: 70, fontWeight: 700, letterSpacing: -3, lineHeight: 1.08 }}>Your personal knowledge,<br />connected.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 70, fontWeight: 700, letterSpacing: -3, lineHeight: 1.08 }}>Your personal knowledge,<br />connected.</div>
           <div style={{ color: "#b9bbae", fontSize: 27 }}>A private, searchable memory for your digital work.</div>
         </div>
         <div style={{ color: "#a2b84e", fontSize: 18, letterSpacing: 3 }}>FILES · BROWSER · TERMINAL · IDEAS</div>

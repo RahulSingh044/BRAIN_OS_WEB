@@ -3,7 +3,7 @@ import { Zap, Network, Layers } from 'lucide-react';
 
 export default function CognitiveArchitecture() {
   return (
-    <section id="architecture" className="w-full min-h-screen bg-[#F6F5F0] text-neutral-900 font-sans px-6 py-20 md:px-16 lg:px-24 flex flex-col justify-center selection:bg-neutral-900 selection:text-[#F6F5F0]">
+    <section id="architecture" className="w-full min-h-screen bg-brand-paper-warm text-neutral-900 font-sans px-6 py-20 md:px-16 lg:px-24 flex flex-col justify-center selection:bg-neutral-900 selection:text-brand-paper-warm">
       
       {/* Top Header & Intro Grid */}
       <div className="max-w-7xl mx-auto w-full mb-16">
@@ -28,7 +28,7 @@ export default function CognitiveArchitecture() {
       <div className="max-w-7xl mx-auto w-full border-t border-b border-neutral-300 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-300">
         
         {/* Card 1: Capture Layer */}
-        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#F0EEE6] transition-colors duration-300">
+        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-brand-paper-inset transition-colors duration-300">
           <div>
             {/* Card Top Label Bar */}
             <div className="flex items-center justify-between text-[11px] font-mono tracking-widest text-neutral-500 mb-12">
@@ -57,7 +57,7 @@ export default function CognitiveArchitecture() {
         </div>
 
         {/* Card 2: Compute Layer */}
-        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#F0EEE6] transition-colors duration-300">
+        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-brand-paper-inset transition-colors duration-300">
           <div>
             {/* Card Top Label Bar */}
             <div className="flex items-center justify-between text-[11px] font-mono tracking-widest text-neutral-500 mb-12">
@@ -83,7 +83,7 @@ export default function CognitiveArchitecture() {
         </div>
 
         {/* Card 3: Storage Layer */}
-        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-[#F0EEE6] transition-colors duration-300">
+        <div className="p-8 sm:p-10 flex flex-col justify-between group hover:bg-brand-paper-inset transition-colors duration-300">
           <div>
             {/* Card Top Label Bar */}
             <div className="flex items-center justify-between text-[11px] font-mono tracking-widest text-neutral-500 mb-12">

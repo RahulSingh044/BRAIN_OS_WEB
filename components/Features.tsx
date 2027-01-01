@@ -108,7 +108,7 @@ export default function InstantRecallSection() {
   };
 
   return (
-    <div id="features" className="relative min-h-screen bg-[#e6ff6a] text-neutral-950 font-sans px-4 py-16 md:px-12 lg:px-20 flex flex-col justify-center selection:bg-neutral-950 selection:text-[#ccff00]">
+    <div id="features" className="relative min-h-screen bg-brand-lime text-neutral-950 font-sans px-4 py-16 md:px-12 lg:px-20 flex flex-col justify-center selection:bg-neutral-950 selection:text-[#ccff00]">
       
       {/* Top Header & Intro Grid */}
       <div className="max-w-7xl mx-auto w-full mb-12">

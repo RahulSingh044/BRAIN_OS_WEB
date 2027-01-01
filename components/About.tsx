@@ -10,11 +10,11 @@ const beliefs = [
 
 export default function About() {
   return (
-    <main className="bg-[#0a0a08] font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black">
+    <main className="bg-brand-ink font-sans text-zinc-100 selection:bg-brand-lime selection:text-black">
       <section className="relative flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-32 md:px-12 md:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-40 top-16 h-96 w-96 rounded-full bg-[#e6ff6a]/[0.06] blur-[100px]"
+          className="pointer-events-none absolute -right-40 top-16 h-96 w-96 rounded-full bg-brand-lime/[0.06] blur-[100px]"
         />
         <div className="relative mx-auto w-full max-w-7xl">
           <Link
@@ -25,7 +25,7 @@ export default function About() {
             Back to Brain OS
           </Link>
 
-          <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
+          <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">
             ABOUT / ORBIT STUDIOS
           </p>
           <h1 className="max-w-5xl text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl">
@@ -48,7 +48,7 @@ export default function About() {
           <a
             href="#why-brain-os"
             aria-label="Learn why we are building Brain OS"
-            className="mt-14 inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 text-[#e6ff6a] transition-colors hover:border-[#e6ff6a]/60 hover:bg-[#e6ff6a]/10"
+            className="mt-14 inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 text-brand-lime transition-colors hover:border-brand-lime/60 hover:bg-brand-lime/10"
           >
             <ArrowDown aria-hidden="true" className="h-4 w-4" />
           </a>
@@ -57,11 +57,11 @@ export default function About() {
 
       <section
         id="why-brain-os"
-        className="scroll-mt-24 border-t border-zinc-800 bg-[#11110f] px-6 py-20 md:px-12 md:py-28"
+        className="scroll-mt-24 border-t border-zinc-800 bg-brand-surface px-6 py-20 md:px-12 md:py-28"
       >
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
+            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">
               01 / THE PROBLEM
             </p>
             <h2 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
@@ -100,7 +100,7 @@ export default function About() {
       <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
+            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">
               02 / WHAT WE BELIEVE
             </p>
             <h2 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
@@ -113,7 +113,7 @@ export default function About() {
                 key={belief}
                 className="grid gap-3 py-6 sm:grid-cols-[3rem_1fr] sm:items-start"
               >
-                <span className="text-xs font-mono tracking-widest text-[#e6ff6a]">
+                <span className="text-xs font-mono tracking-widest text-brand-lime">
                   0{index + 1}
                 </span>
                 <p className="max-w-xl text-lg leading-relaxed text-zinc-200">
@@ -125,10 +125,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-t border-zinc-800 bg-[#11110f] px-6 py-20 md:px-12 md:py-24">
+      <section className="border-t border-zinc-800 bg-brand-surface px-6 py-20 md:px-12 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-end">
           <div>
-            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
+            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">
               03 / ORBIT STUDIOS
             </p>
             <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -146,7 +146,7 @@ export default function About() {
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#e6ff6a] px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-lime-300"
+              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-brand-lime px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-lime-300"
             >
               Contact Orbit Studios
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

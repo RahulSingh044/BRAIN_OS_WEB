@@ -55,10 +55,10 @@ export default function Contact() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0a0a08] px-6 pb-20 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-12 md:pt-36">
+    <main className="relative min-h-screen overflow-hidden bg-brand-ink px-6 pb-20 pt-32 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-12 md:pt-36">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#e6ff6a]/[0.06] blur-[100px]"
+        className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-brand-lime/[0.06] blur-[100px]"
       />
 
       <div className="relative mx-auto w-full max-w-7xl">
@@ -72,7 +72,7 @@ export default function Contact() {
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <section className="lg:col-span-5">
-            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">
+            <p className="mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">
               CONTACT / ORBIT STUDIOS
             </p>
             <h1 className="max-w-xl text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-6xl">
@@ -98,7 +98,7 @@ export default function Contact() {
             <div className="mt-8 flex flex-col items-start gap-4">
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-[#e6ff6a]"
+                className="inline-flex items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-brand-lime"
               >
                 <Mail aria-hidden="true" className="h-4 w-4" />
                 {email}
@@ -109,7 +109,7 @@ export default function Contact() {
           <section className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-zinc-800 bg-[#11110f] p-6 shadow-2xl sm:p-9"
+              className="rounded-2xl border border-zinc-800 bg-brand-surface p-6 shadow-2xl sm:p-9"
             >
               <div className="mb-8 flex items-center justify-between border-b border-zinc-800 pb-5">
                 <div>
@@ -120,7 +120,7 @@ export default function Contact() {
                     We’d love to hear from you.
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6ff6a]/20 bg-[#e6ff6a]/10 text-[#e6ff6a]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-lime/20 bg-brand-lime/10 text-brand-lime">
                   <Send aria-hidden="true" className="h-4 w-4" />
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function Contact() {
                     autoComplete="name"
                     required
                     placeholder="Your name"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0a0a08] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#e6ff6a]/70 focus:ring-2 focus:ring-[#e6ff6a]/10"
+                    className="w-full rounded-lg border border-zinc-700 bg-brand-ink px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-brand-lime/70 focus:ring-2 focus:ring-brand-lime/10"
                   />
                 </div>
 
@@ -158,7 +158,7 @@ export default function Contact() {
                     autoComplete="email"
                     required
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0a0a08] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#e6ff6a]/70 focus:ring-2 focus:ring-[#e6ff6a]/10"
+                    className="w-full rounded-lg border border-zinc-700 bg-brand-ink px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-brand-lime/70 focus:ring-2 focus:ring-brand-lime/10"
                   />
                 </div>
 
@@ -175,7 +175,7 @@ export default function Contact() {
                     type="text"
                     required
                     placeholder="What would you like to talk about?"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0a0a08] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#e6ff6a]/70 focus:ring-2 focus:ring-[#e6ff6a]/10"
+                    className="w-full rounded-lg border border-zinc-700 bg-brand-ink px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-brand-lime/70 focus:ring-2 focus:ring-brand-lime/10"
                   />
                 </div>
 
@@ -192,7 +192,7 @@ export default function Contact() {
                     required
                     rows={6}
                     placeholder="Tell us what's on your mind..."
-                    className="w-full resize-y rounded-lg border border-zinc-700 bg-[#0a0a08] px-4 py-3 text-sm leading-relaxed text-white outline-none transition placeholder:text-zinc-600 focus:border-[#e6ff6a]/70 focus:ring-2 focus:ring-[#e6ff6a]/10"
+                    className="w-full resize-y rounded-lg border border-zinc-700 bg-brand-ink px-4 py-3 text-sm leading-relaxed text-white outline-none transition placeholder:text-zinc-600 focus:border-brand-lime/70 focus:ring-2 focus:ring-brand-lime/10"
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function Contact() {
               {statusMessage && (
                 <div
                   className={`mt-6 rounded-lg px-4 py-3 text-sm ${statusMessage.type === "success"
-                      ? "border border-[#e6ff6a]/30 bg-[#e6ff6a]/10 text-[#e6ff6a]"
+                      ? "border border-brand-lime/30 bg-brand-lime/10 text-brand-lime"
                       : "border border-red-500/30 bg-red-500/10 text-red-400"
                     }`}
                 >
@@ -215,7 +215,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e6ff6a] px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-lime px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? "Sending..." : "Send Message"}
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

@@ -92,20 +92,20 @@ export default function DownloadPageContent() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0a0a08] px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-12 md:pt-40">
+    <main className="min-h-screen bg-brand-ink px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-12 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <header className="grid items-end gap-10 border-b border-zinc-800 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:pb-16">
           <div>
-            <p className="mb-6 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e6ff6a]">BRAIN OS / DOWNLOADS</p>
-            <h1 className="max-w-4xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-7xl">Your memory.<br /><span className="text-[#e6ff6a]">Your machine.</span></h1>
+            <p className="mb-6 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-brand-lime">BRAIN OS / DOWNLOADS</p>
+            <h1 className="max-w-4xl text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-7xl">Your memory.<br /><span className="text-brand-lime">Your machine.</span></h1>
           </div>
           <p className="max-w-lg pb-1 text-base leading-7 text-zinc-400 sm:text-lg">Download Brain OS for your Mac, review the release details, and follow the installation steps. Windows and Linux builds are still in preparation.</p>
         </header>
 
-        <nav aria-label="Select platform" className="sticky top-[72px] z-20 -mx-6 border-b border-zinc-800 bg-[#0a0a08]/95 px-6 py-3 backdrop-blur md:-mx-12 md:px-12">
+        <nav aria-label="Select platform" className="sticky top-[72px] z-20 -mx-6 border-b border-zinc-800 bg-brand-ink/95 px-6 py-3 backdrop-blur md:-mx-12 md:px-12">
           <div role="tablist" aria-label="Platform releases" className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto">
             <span className="mr-2 shrink-0 text-[10px] font-mono uppercase tracking-widest text-zinc-600">Platform</span>
-            {platforms.map(({ slug, name, icon: Icon }) => <button key={slug} id={`tab-${slug}`} type="button" role="tab" aria-selected={selectedSlug === slug} aria-controls="platform-release-panel" onClick={() => { setSelectedSlug(slug); window.history.replaceState(null, "", `#${slug}`); }} className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition ${selectedSlug === slug ? "border-[#e6ff6a]/60 bg-[#e6ff6a]/10 text-[#e6ff6a]" : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"}`}><Icon aria-hidden="true" className="h-3.5 w-3.5" />{name}</button>)}
+            {platforms.map(({ slug, name, icon: Icon }) => <button key={slug} id={`tab-${slug}`} type="button" role="tab" aria-selected={selectedSlug === slug} aria-controls="platform-release-panel" onClick={() => { setSelectedSlug(slug); window.history.replaceState(null, "", `#${slug}`); }} className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition ${selectedSlug === slug ? "border-brand-lime/60 bg-brand-lime/10 text-brand-lime" : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"}`}><Icon aria-hidden="true" className="h-3.5 w-3.5" />{name}</button>)}
           </div>
         </nav>
 
@@ -113,12 +113,12 @@ export default function DownloadPageContent() {
         <section aria-labelledby="latest-release-heading" className="py-12 lg:py-16">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">LATEST RELEASE / STABLE</p>
+              <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-brand-lime">LATEST RELEASE / STABLE</p>
               <h2 id="latest-release-heading" className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Latest release</h2>
             </div>
-            <span className={`rounded-full border px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider ${selectedPlatform.release ? "border-[#e6ff6a]/30 bg-[#e6ff6a]/10 text-[#e6ff6a]" : "border-zinc-700 text-zinc-400"}`}>{selectedPlatform.release ? selectedPlatform.release.channel : "Coming soon"}</span>
+            <span className={`rounded-full border px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider ${selectedPlatform.release ? "border-brand-lime/30 bg-brand-lime/10 text-brand-lime" : "border-zinc-700 text-zinc-400"}`}>{selectedPlatform.release ? selectedPlatform.release.channel : "Coming soon"}</span>
           </div>
-          <div className="rounded-2xl border border-zinc-800 bg-[#11110f] p-5 sm:p-8">
+          <div className="rounded-2xl border border-zinc-800 bg-brand-surface p-5 sm:p-8">
             <div className="mb-6 flex flex-col justify-between gap-3 border-b border-zinc-800 pb-6 sm:flex-row sm:items-center">
               <div>
                 <p className="text-xl font-semibold text-white">{selectedPlatform.release ? `Brain OS ${selectedPlatform.release.version}` : `No public ${selectedPlatform.name} release yet`}</p>
@@ -127,14 +127,14 @@ export default function DownloadPageContent() {
               <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1"><SelectedIcon aria-hidden="true" className="h-5 w-5 text-zinc-500" /><span className="text-xs text-zinc-500">{selectedPlatform.package}</span></div>
             </div>
             {selectedPlatform.release ? <div className="grid gap-3 sm:grid-cols-2">
-              {selectedPlatform.release.downloads.map((asset, index) => <a key={asset.filename} href={asset.href} download={asset.filename} className={`group flex min-h-32 flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5 hover:border-[#e6ff6a]/50 ${index === 0 ? "border-[#e6ff6a]/35 bg-[#e6ff6a]/[0.06]" : "border-zinc-800 bg-[#0d0d0b]"}`}>
-                <span className="flex items-start justify-between gap-3"><span><span className="block text-sm font-semibold text-white">{asset.label}</span><span className="mt-1 block text-xs text-zinc-500">{asset.format} · {asset.size}</span></span><Download aria-hidden="true" className="h-4 w-4 shrink-0 text-[#e6ff6a] transition-transform group-hover:translate-y-0.5" /></span>
+              {selectedPlatform.release.downloads.map((asset, index) => <a key={asset.filename} href={asset.href} download={asset.filename} className={`group flex min-h-32 flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5 hover:border-brand-lime/50 ${index === 0 ? "border-brand-lime/35 bg-brand-lime/[0.06]" : "border-zinc-800 bg-brand-panel"}`}>
+                <span className="flex items-start justify-between gap-3"><span><span className="block text-sm font-semibold text-white">{asset.label}</span><span className="mt-1 block text-xs text-zinc-500">{asset.format} · {asset.size}</span></span><Download aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-lime transition-transform group-hover:translate-y-0.5" /></span>
                 <span className="mt-4 break-all font-mono text-[10px] leading-4 text-zinc-500">{asset.filename}</span>
               </a>)}
             </div> : <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-5 text-zinc-500">There is no installer to download for this platform yet.</p>
               <div className="flex items-center gap-4">
-                <a href={`#${selectedSlug}`} className="shrink-0 text-xs font-medium text-[#e6ff6a] hover:text-white">Setup instructions <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>
+                <a href={`#${selectedSlug}`} className="shrink-0 text-xs font-medium text-brand-lime hover:text-white">Setup instructions <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>
                 <button type="button" disabled className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg bg-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-500"><Download className="h-3.5 w-3.5" /> Download unavailable</button>
               </div>
             </div>}
@@ -157,8 +157,8 @@ export default function DownloadPageContent() {
           </div>
           <div className="overflow-x-auto rounded-xl border border-zinc-800">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-[#11110f] text-[10px] font-mono uppercase tracking-widest text-zinc-500"><tr><th className="px-5 py-4 font-medium">Version</th><th className="px-5 py-4 font-medium">Release date</th><th className="px-5 py-4 font-medium">Package</th><th className="px-5 py-4 font-medium">Download</th></tr></thead>
-              <tbody>{selectedPlatform.release ? selectedPlatform.release.downloads.map((asset, index) => <tr key={asset.filename} className="border-t border-zinc-800 bg-[#0d0d0b] text-zinc-300"><td className="px-5 py-4 font-medium text-white">{selectedPlatform.release?.version}{index === 0 ? " · Latest" : ""}</td><td className="px-5 py-4 text-zinc-500">Current</td><td className="px-5 py-4">{asset.format}</td><td className="px-5 py-4"><a className="font-medium text-[#e6ff6a] hover:text-white" href={asset.href} download={asset.filename}>{asset.size} · Download</a></td></tr>) : <tr className="border-t border-zinc-800 bg-[#0d0d0b]"><td colSpan={4} className="px-5 py-8 text-center text-sm text-zinc-500">No {selectedPlatform.name} releases have been published yet.</td></tr>}</tbody>
+              <thead className="bg-brand-surface text-[10px] font-mono uppercase tracking-widest text-zinc-500"><tr><th className="px-5 py-4 font-medium">Version</th><th className="px-5 py-4 font-medium">Release date</th><th className="px-5 py-4 font-medium">Package</th><th className="px-5 py-4 font-medium">Download</th></tr></thead>
+              <tbody>{selectedPlatform.release ? selectedPlatform.release.downloads.map((asset, index) => <tr key={asset.filename} className="border-t border-zinc-800 bg-brand-panel text-zinc-300"><td className="px-5 py-4 font-medium text-white">{selectedPlatform.release?.version}{index === 0 ? " · Latest" : ""}</td><td className="px-5 py-4 text-zinc-500">Current</td><td className="px-5 py-4">{asset.format}</td><td className="px-5 py-4"><a className="font-medium text-brand-lime hover:text-white" href={asset.href} download={asset.filename}>{asset.size} · Download</a></td></tr>) : <tr className="border-t border-zinc-800 bg-brand-panel"><td colSpan={4} className="px-5 py-8 text-center text-sm text-zinc-500">No {selectedPlatform.name} releases have been published yet.</td></tr>}</tbody>
             </table>
           </div>
         </section>
@@ -174,11 +174,11 @@ export default function DownloadPageContent() {
             <p className="mb-3 text-[10px] font-mono font-semibold uppercase tracking-widest text-zinc-500">INSTALL / {selectedPlatform.name.toUpperCase()}</p>
             <h2 id="setup-guides-heading" className="text-3xl font-semibold tracking-tight text-white">Set up on {selectedPlatform.name}</h2>
           </div>
-          <article id={selectedSlug} className="scroll-mt-32 rounded-2xl border border-zinc-800 bg-[#11110f] p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6ff6a]/10 text-[#e6ff6a]"><SelectedIcon className="h-5 w-5" /></span><div><h3 className="text-xl font-semibold text-white">{selectedPlatform.name}</h3><p className="text-xs text-zinc-500">{selectedPlatform.package}</p></div></div><span className={`rounded-full border px-3 py-1 text-[10px] font-mono uppercase tracking-wider ${selectedPlatform.release ? "border-[#e6ff6a]/30 text-[#e6ff6a]" : "border-zinc-700 text-zinc-500"}`}>{selectedPlatform.release ? "Available now" : "Download coming soon"}</span></div>
-            <ol className={`grid gap-4 pt-5 ${selectedPlatform.release ? "xl:grid-cols-3" : "md:grid-cols-3"}`}>{selectedPlatform.steps.map((step, index) => <li key={step} className={`flex gap-3 rounded-xl border border-zinc-800/80 bg-[#0d0d0b] p-4 text-sm leading-6 text-zinc-400 ${selectedPlatform.release ? "items-start" : ""}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-semibold text-[#e6ff6a]">{index + 1}</span>{step}</li>)}</ol>
+          <article id={selectedSlug} className="scroll-mt-32 rounded-2xl border border-zinc-800 bg-brand-surface p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-lime/10 text-brand-lime"><SelectedIcon className="h-5 w-5" /></span><div><h3 className="text-xl font-semibold text-white">{selectedPlatform.name}</h3><p className="text-xs text-zinc-500">{selectedPlatform.package}</p></div></div><span className={`rounded-full border px-3 py-1 text-[10px] font-mono uppercase tracking-wider ${selectedPlatform.release ? "border-brand-lime/30 text-brand-lime" : "border-zinc-700 text-zinc-500"}`}>{selectedPlatform.release ? "Available now" : "Download coming soon"}</span></div>
+            <ol className={`grid gap-4 pt-5 ${selectedPlatform.release ? "xl:grid-cols-3" : "md:grid-cols-3"}`}>{selectedPlatform.steps.map((step, index) => <li key={step} className={`flex gap-3 rounded-xl border border-zinc-800/80 bg-brand-panel p-4 text-sm leading-6 text-zinc-400 ${selectedPlatform.release ? "items-start" : ""}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-semibold text-brand-lime">{index + 1}</span>{step}</li>)}</ol>
             <p className={`mt-5 border-t border-zinc-800 pt-4 text-xs leading-5 ${selectedPlatform.release ? "text-amber-200/80" : "text-zinc-500"}`}>{selectedPlatform.note}</p>
-            {selectedPlatform.release && <details className="mt-3 rounded-lg border border-zinc-800 bg-[#0d0d0b] px-4 py-3">
+            {selectedPlatform.release && <details className="mt-3 rounded-lg border border-zinc-800 bg-brand-panel px-4 py-3">
               <summary className="cursor-pointer text-xs font-medium text-zinc-300">If macOS still blocks BrainOS</summary>
               <p className="mt-3 text-xs leading-5 text-zinc-500">Use this only if the Control-click and Privacy &amp; Security steps still do not open BrainOS. First confirm BrainOS is in Applications and came from the official release page. This removes the quarantine flag from BrainOS.app only; it does not change macOS security settings for other apps.</p>
               <code className="mt-3 block overflow-x-auto rounded-md bg-black/40 px-3 py-2 font-mono text-xs text-zinc-300">xattr -cr /Applications/BrainOS.app</code>
@@ -188,7 +188,7 @@ export default function DownloadPageContent() {
 
         <section className="mt-12 grid gap-5 border-t border-zinc-800 pt-8 sm:grid-cols-2 sm:items-center">
           <div><p className="text-sm font-medium text-zinc-200">Before using personal data</p><p className="mt-1 text-sm leading-6 text-zinc-500">Review the system requirements and what Brain OS records and sends.</p></div>
-          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium sm:justify-end"><Link href="/docs#getting-started" className="text-[#e6ff6a] underline decoration-[#e6ff6a]/40 underline-offset-4 hover:text-white">Getting started</Link><Link href="/docs#privacy" className="text-[#e6ff6a] underline decoration-[#e6ff6a]/40 underline-offset-4 hover:text-white">Privacy guide</Link></div>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium sm:justify-end"><Link href="/docs#getting-started" className="text-brand-lime underline decoration-brand-lime/40 underline-offset-4 hover:text-white">Getting started</Link><Link href="/docs#privacy" className="text-brand-lime underline decoration-brand-lime/40 underline-offset-4 hover:text-white">Privacy guide</Link></div>
         </section>
       </div>
     </main>

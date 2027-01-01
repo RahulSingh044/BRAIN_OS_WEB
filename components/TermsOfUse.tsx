@@ -14,10 +14,10 @@ const sections = [
 
 export default function TermsOfUse() {
   return (
-    <main className="min-h-screen bg-[#0a0a08] px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-12 md:pt-40">
+    <main className="min-h-screen bg-brand-ink px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-12 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <header className="max-w-3xl border-b border-zinc-800 pb-10 sm:pb-14">
-          <p className="mb-5 flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#e6ff6a]"><ScrollText className="h-4 w-4" /> BRAIN OS / DESKTOP APP</p>
+          <p className="mb-5 flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-brand-lime"><ScrollText className="h-4 w-4" /> BRAIN OS / DESKTOP APP</p>
           <h1 className="text-5xl font-bold tracking-tight text-white sm:text-7xl">Terms of use</h1>
           <p className="mt-5 text-sm text-zinc-500">Last updated: 31 December 2026</p>
           <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400">These terms describe the basic conditions for installing and using the Brain OS desktop application. By installing or using Brain OS, you agree to these terms. If you do not agree, do not install or use the application.</p>
@@ -45,7 +45,7 @@ export default function TermsOfUse() {
 
             <section id="your-content" className="scroll-mt-28 py-9">
               <h2 className="text-2xl font-semibold tracking-tight text-white">Your content and data</h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-400">You keep your rights to the files and other content you use with Brain OS. The app stores activity records, chats, memories, and indexed data locally. When you enable AI tasks, selected information may be sent to your configured provider as explained in the <Link className="text-[#e6ff6a] underline underline-offset-4" href="/privacy">Privacy Policy</Link>.</p>
+              <p className="mt-4 text-sm leading-7 text-zinc-400">You keep your rights to the files and other content you use with Brain OS. The app stores activity records, chats, memories, and indexed data locally. When you enable AI tasks, selected information may be sent to your configured provider as explained in the <Link className="text-brand-lime underline underline-offset-4" href="/privacy">Privacy Policy</Link>.</p>
               <p className="mt-3 text-sm leading-7 text-zinc-400">You are responsible for maintaining backups of important data and for checking that your use of Brain OS is appropriate for the information on your device, including work or shared-device data.</p>
             </section>
 
@@ -72,7 +72,7 @@ export default function TermsOfUse() {
 
             <section id="contact" className="scroll-mt-28 pt-9">
               <h2 className="text-2xl font-semibold tracking-tight text-white">Contact</h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-400">For questions about these terms, contact Orbit Studios at <a className="text-[#e6ff6a] underline underline-offset-4" href="mailto:rahulsingh.dev.36@gmail.com">rahulsingh.dev.36@gmail.com</a>.</p>
+              <p className="mt-4 text-sm leading-7 text-zinc-400">For questions about these terms, contact Orbit Studios at <a className="text-brand-lime underline underline-offset-4" href="mailto:rahulsingh.dev.36@gmail.com">rahulsingh.dev.36@gmail.com</a>.</p>
             </section>
           </article>
         </div>

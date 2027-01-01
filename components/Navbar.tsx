@@ -106,7 +106,7 @@ export default function BrainOSNavbar() {
         <div className="flex items-center">
           <Link
             href="/pre-register"
-            className="hidden min-[1100px]:inline-flex items-center justify-center gap-2 rounded-lg bg-[#e6ff6a] px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-lg shadow-lime-400/15 transition duration-200 hover:-translate-y-0.5 hover:bg-lime-300 hover:shadow-lime-400/25 active:translate-y-0 active:scale-[0.98]"
+            className="hidden min-[1100px]:inline-flex items-center justify-center gap-2 rounded-lg bg-brand-lime px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-lg shadow-lime-400/15 transition duration-200 hover:-translate-y-0.5 hover:bg-lime-300 hover:shadow-lime-400/25 active:translate-y-0 active:scale-[0.98]"
           >
             <Download aria-hidden="true" className="h-4 w-4" />
             Pre-register
@@ -117,7 +117,7 @@ export default function BrainOSNavbar() {
             aria-expanded={isMenuOpen}
             aria-controls="compact-navigation"
             onClick={() => setIsMenuOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-200 hover:border-[#e6ff6a]/50 hover:bg-white/10 hover:text-[#e6ff6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6ff6a] min-[1100px]:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-200 hover:border-brand-lime/50 hover:bg-white/10 hover:text-brand-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime min-[1100px]:hidden"
           >
             <Menu aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -161,7 +161,7 @@ export default function BrainOSNavbar() {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6ff6a]"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>
@@ -177,7 +177,7 @@ export default function BrainOSNavbar() {
                       href={link.href}
                       onClick={() => setIsMenuOpen(false)}
                       style={{ transitionDelay: isMenuOpen ? `${(groupIndex * 3 + linkIndex) * 35}ms` : "0ms" }}
-                      className={`mobile-nav-link block border-b border-white/[0.07] py-3 text-base font-medium text-zinc-300 transition duration-200 hover:pl-2 hover:text-[#e6ff6a] focus-visible:text-[#e6ff6a] motion-reduce:transition-none ${isMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
+                      className={`mobile-nav-link block border-b border-white/[0.07] py-3 text-base font-medium text-zinc-300 transition duration-200 hover:pl-2 hover:text-brand-lime focus-visible:text-brand-lime motion-reduce:transition-none ${isMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
                     >
                       {link.label}
                     </Link>
@@ -189,7 +189,7 @@ export default function BrainOSNavbar() {
             <Link
               href="/pre-register"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-[#e6ff6a] px-5 py-3.5 text-sm font-semibold text-neutral-950 transition duration-200 hover:-translate-y-0.5 hover:bg-lime-300 active:translate-y-0"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-lime px-5 py-3.5 text-sm font-semibold text-neutral-950 transition duration-200 hover:-translate-y-0.5 hover:bg-lime-300 active:translate-y-0"
             >
               <Download aria-hidden="true" className="h-4 w-4" />
               Pre-register

@@ -204,7 +204,7 @@ export default function BrainOSLanding() {
           <div className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/pre-register"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e6ff6a] px-7 py-3.5 text-sm font-semibold text-neutral-950 shadow-lg shadow-lime-400/20 transition-all hover:bg-lime-300 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-lime px-7 py-3.5 text-sm font-semibold text-neutral-950 shadow-lg shadow-lime-400/20 transition-all hover:bg-lime-300 active:scale-95"
             >
               <Download className="h-4 w-4" />
               Pre-register

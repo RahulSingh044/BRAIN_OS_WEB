@@ -15,10 +15,10 @@ const sections = [
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-[#0a0a08] px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-12 md:pt-40">
+    <main className="min-h-screen bg-brand-ink px-6 pb-24 pt-32 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-12 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <header className="max-w-3xl border-b border-zinc-800 pb-10 sm:pb-14">
-          <p className="mb-5 flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#e6ff6a]"><ShieldCheck className="h-4 w-4" /> BRAIN OS / DESKTOP APP</p>
+          <p className="mb-5 flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-brand-lime"><ShieldCheck className="h-4 w-4" /> BRAIN OS / DESKTOP APP</p>
           <h1 className="text-5xl font-bold tracking-tight text-white sm:text-7xl">Privacy policy</h1>
           <p className="mt-5 text-sm text-zinc-500">Last updated: 31 December 2026</p>
           <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400">This policy explains what Brain OS can record on your computer, what stays local, and what may be sent to an AI provider when you enable those features. Brain OS is designed for local use and does not require a Brain OS account.</p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
                 <li>To stop new AI requests, clear task assignments and chat overrides or remove saved connections. This does not remove local records.</li>
                 <li>To stop background activity capture, quit Brain OS from its system tray. Closing the main window only hides it.</li>
               </ul>
-              <Link href="/docs#models" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#e6ff6a] hover:text-white">Read how AI providers work <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href="/docs#models" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-lime hover:text-white">Read how AI providers work <ArrowUpRight className="h-4 w-4" /></Link>
             </section>
 
             <section id="retention" className="scroll-mt-28 py-9">
@@ -87,8 +87,8 @@ export default function PrivacyPolicy() {
 
             <section id="terminal" className="scroll-mt-28 py-9">
               <h2 className="text-2xl font-semibold tracking-tight text-white">Terminal capture</h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-400">Brain OS can add command logging to PowerShell, Bash, Zsh, or Fish startup files. The added code is marked <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-xs text-[#e6ff6a]">BrainOS command capture</code>. On Windows, setup can also change the current user’s PowerShell execution policy to <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-xs text-[#e6ff6a]">RemoteSigned</code> when it is Undefined or Restricted.</p>
-              <p className="mt-3 text-sm leading-7 text-zinc-400">Quitting Brain OS does not remove installed shell hooks. They can continue writing a local command log independently. Review the <Link className="text-[#e6ff6a] underline underline-offset-4" href="/docs#privacy">privacy and stop instructions</Link> before removing them.</p>
+              <p className="mt-4 text-sm leading-7 text-zinc-400">Brain OS can add command logging to PowerShell, Bash, Zsh, or Fish startup files. The added code is marked <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-xs text-brand-lime">BrainOS command capture</code>. On Windows, setup can also change the current user’s PowerShell execution policy to <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-xs text-brand-lime">RemoteSigned</code> when it is Undefined or Restricted.</p>
+              <p className="mt-3 text-sm leading-7 text-zinc-400">Quitting Brain OS does not remove installed shell hooks. They can continue writing a local command log independently. Review the <Link className="text-brand-lime underline underline-offset-4" href="/docs#privacy">privacy and stop instructions</Link> before removing them.</p>
             </section>
 
             <section id="security" className="scroll-mt-28 py-9">
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
 
             <section id="contact" className="scroll-mt-28 pt-9">
               <h2 className="text-2xl font-semibold tracking-tight text-white">Contact</h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-400">For questions about this policy or Brain OS data handling, contact Orbit Studios at <a className="text-[#e6ff6a] underline underline-offset-4" href="mailto:rahulsingh.dev.36@gmail.com">rahulsingh.dev.36@gmail.com</a>.</p>
+              <p className="mt-4 text-sm leading-7 text-zinc-400">For questions about this policy or Brain OS data handling, contact Orbit Studios at <a className="text-brand-lime underline underline-offset-4" href="mailto:rahulsingh.dev.36@gmail.com">rahulsingh.dev.36@gmail.com</a>.</p>
             </section>
           </article>
         </div>

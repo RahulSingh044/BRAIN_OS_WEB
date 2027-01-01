@@ -1,28 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Shared Brain OS palette: product surfaces, lime action color, and docs paper */
+  --brand-lime: #e6ff6a;
+  --brand-ink: #0a0a08;
+  --brand-surface: #11110f;
+  --brand-panel: #0d0d0b;
+  --brand-paper: #f7f8f3;
+  --brand-paper-warm: #f6f5f0;
+  --brand-paper-inset: #f0eee6;
+  --brand-olive: #607800;
+  --brand-olive-strong: #496000;
+  --background: var(--brand-ink);
+  --foreground: #ededed;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-paper-warm: var(--brand-paper-warm);
+  --color-brand-paper-inset: var(--brand-paper-inset);
+  --color-brand-olive: var(--brand-olive);
+  --color-brand-olive-strong: var(--brand-olive-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 .brand-logo-white,
@@ -39,7 +51,7 @@ body {
 }
 
 .brand-name-lime {
-  color: #e6ff6a;
+  color: var(--brand-lime);
   white-space: nowrap;
   transition-delay: 80ms;
 }
@@ -62,7 +74,7 @@ body {
   bottom: 2px;
   left: 0;
   height: 1px;
-  background: #e6ff6a;
+  background: var(--brand-lime);
   content: "";
   transform: scaleX(0);
   transform-origin: left;

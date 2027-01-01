@@ -29,7 +29,7 @@ export default function App() {
     },
     {
       id: 3,
-      icon: <Server className="w-5 h-5 text-[#e6ff6a]" />,
+      icon: <Server className="w-5 h-5 text-brand-lime" />,
       title: "Third party data storage",
       status: "BLOCKED BY SYSTEM",
       highlight: true,
@@ -38,24 +38,24 @@ export default function App() {
 
   const bottomFeatures = [
     {
-      icon: <Fingerprint className="w-6 h-6 text-[#e6ff6a]" />,
+      icon: <Fingerprint className="w-6 h-6 text-brand-lime" />,
       title: "Data stays on your disk",
       description: "All captured activity — files, commands, browser events, and sessions — is stored locally in SQLite. Your raw data never leaves your machine."
     },
     {
-      icon: <Lock className="w-6 h-6 text-[#e6ff6a]" />,
+      icon: <Lock className="w-6 h-6 text-brand-lime" />,
       title: "Zero product telemetry",
       description: "Captured activity is stored locally. Optional AI tasks send selected context to the provider you configure, and Brain OS does not add product analytics."
     },
     {
-      icon: <Cpu className="w-6 h-6 text-[#e6ff6a]" />,
+      icon: <Cpu className="w-6 h-6 text-brand-lime" />,
       title: "Multi-strategy search",
       description: "Keyword, semantic, and structural search strategies run in parallel and are fused together for the most relevant results every time."
     }
   ];
 
   return (
-    <div id="security" className="min-h-screen bg-[#0a0a08] text-zinc-100 font-sans selection:bg-[#e6ff6a] selection:text-black py-16 px-4 sm:px-8 lg:px-16 flex flex-col justify-center">
+    <div id="security" className="min-h-screen bg-brand-ink text-zinc-100 font-sans selection:bg-brand-lime selection:text-black py-16 px-4 sm:px-8 lg:px-16 flex flex-col justify-center">
       <div className="max-w-7xl mx-auto w-full">
 
         { }
@@ -78,17 +78,17 @@ export default function App() {
 
           {/* Right Column: Security Boundary Dashboard Card */}
           <div className="lg:col-span-6">
-            <div className="bg-[#11110f] border border-zinc-800/80 rounded-xl p-6 sm:p-8 shadow-2xl relative overflow-hidden group">
+            <div className="bg-brand-surface border border-zinc-800/80 rounded-xl p-6 sm:p-8 shadow-2xl relative overflow-hidden group">
 
               {/* Subtle ambient glow behind card */}
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#e6ff6a]/5 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="absolute -top-24 -right-24 w-48 h-48 bg-brand-lime/5 rounded-full blur-3xl pointer-events-none"></div>
 
               {/* Card Header */}
               <div className="flex items-center justify-between pb-6 mb-4 border-b border-zinc-800/80">
                 <span className="text-[11px] font-mono tracking-widest text-zinc-500 uppercase">
                   PRIVACY-FIRST ARCHITECTURE
                 </span>
-                <div className="flex items-center gap-1.5 text-[#e6ff6a] bg-[#e6ff6a]/10 px-2.5 py-1 rounded text-xs font-mono">
+                <div className="flex items-center gap-1.5 text-brand-lime bg-brand-lime/10 px-2.5 py-1 rounded text-xs font-mono">
                   <Shield className="w-3.5 h-3.5" />
                   <span>SECURE</span>
                 </div>
@@ -104,15 +104,15 @@ export default function App() {
                       onClick={() => setActiveMetric(metric.id)}
                       className={`flex items-center justify-between p-4 rounded-lg cursor-pointer transition-all duration-200 border ${metric.highlight
                           ? isActive
-                            ? 'bg-[#e6ff6a] text-black border-[#e6ff6a] shadow-lg shadow-[#e6ff6a]/20'
-                            : 'bg-[#e6ff6a]/10 text-[#e6ff6a] border-[#e6ff6a]/40 hover:bg-[#e6ff6a]/20'
+                            ? 'bg-brand-lime text-black border-brand-lime shadow-lg shadow-brand-lime/20'
+                            : 'bg-brand-lime/10 text-brand-lime border-brand-lime/40 hover:bg-brand-lime/20'
                           : isActive
                             ? 'bg-zinc-800/60 border-zinc-700 text-white'
                             : 'bg-zinc-900/40 border-zinc-800/50 text-zinc-300 hover:bg-zinc-800/30'
                         }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`${metric.highlight && isActive ? 'text-black' : metric.highlight ? 'text-[#e6ff6a]' : 'text-zinc-400'}`}>
+                        <div className={`${metric.highlight && isActive ? 'text-black' : metric.highlight ? 'text-brand-lime' : 'text-zinc-400'}`}>
                           {metric.icon}
                         </div>
                         <span className="font-medium text-sm sm:text-base">
@@ -121,7 +121,7 @@ export default function App() {
                       </div>
 
                       <span className={`text-xs font-mono tracking-wider font-semibold px-2 py-1 rounded ${metric.highlight
-                          ? isActive ? 'bg-black/10 text-black' : 'bg-[#e6ff6a]/20 text-[#e6ff6a]'
+                          ? isActive ? 'bg-black/10 text-black' : 'bg-brand-lime/20 text-brand-lime'
                           : 'bg-zinc-800/80 text-zinc-400'
                         }`}>
                         {metric.status}
@@ -134,7 +134,7 @@ export default function App() {
               {/* Interactive hint */}
               <div className="mt-6 pt-4 border-t border-zinc-800/50 flex items-center justify-between text-xs text-zinc-500 font-mono">
                 <span>Click items to inspect boundary status</span>
-                <span className="text-[#e6ff6a] animate-pulse">● Live Shield Active</span>
+                <span className="text-brand-lime animate-pulse">● Live Shield Active</span>
               </div>
 
             </div>
@@ -147,10 +147,10 @@ export default function App() {
           {bottomFeatures.map((feature, index) => (
             <div
               key={index}
-              className="bg-[#11110f]/60 hover:bg-[#11110f] border border-zinc-800/60 rounded-xl p-6 sm:p-8 transition-all duration-300 hover:border-zinc-700 group flex flex-col justify-between"
+              className="bg-brand-surface/60 hover:bg-brand-surface border border-zinc-800/60 rounded-xl p-6 sm:p-8 transition-all duration-300 hover:border-zinc-700 group flex flex-col justify-between"
             >
               <div>
-                <div className="mb-5 inline-block p-3 rounded-lg bg-[#e6ff6a]/10 border border-[#e6ff6a]/20 group-hover:scale-105 transition-transform">
+                <div className="mb-5 inline-block p-3 rounded-lg bg-brand-lime/10 border border-brand-lime/20 group-hover:scale-105 transition-transform">
                   {feature.icon}
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2 tracking-tight">

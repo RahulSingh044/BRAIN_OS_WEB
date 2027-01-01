@@ -36,7 +36,7 @@ function Inline({ text, current, docs }: { text: string; current: DocumentationF
     if (piece.startsWith("**") && piece.endsWith("**")) return <strong key={index} className="font-semibold text-neutral-900">{piece.slice(2, -2)}</strong>;
     if (piece.startsWith("`") && piece.endsWith("`")) return <code key={index} className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.9em] text-[#476000]">{piece.slice(1, -1)}</code>;
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(piece);
-    if (link) return <a key={index} href={linkTarget(link[2], current, docs)} className="font-medium text-[#597400] underline decoration-[#b5cf64] underline-offset-4 hover:text-neutral-950">{link[1]}</a>;
+    if (link) return <a key={index} href={linkTarget(link[2], current, docs)} className="font-medium text-brand-olive underline decoration-[#b5cf64] underline-offset-4 hover:text-neutral-950">{link[1]}</a>;
     return <span key={index}>{piece}</span>;
   })}</>;
 }
@@ -153,7 +153,7 @@ export default function DocsContent({ docs }: { docs: DocumentationFile[] }) {
       <div className="h-full bg-[#91ad35] transition-[width] duration-150" style={{ width: `${readingProgress}%` }} />
     </div>
     <div className="mb-12 max-w-3xl border-b border-neutral-200/80 pb-9">
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#dce6b9] bg-[#f0f4e2] px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#607800]"><BookOpen className="h-3.5 w-3.5" /> BrainOS documentation</div>
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#dce6b9] bg-[#f0f4e2] px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-brand-olive"><BookOpen className="h-3.5 w-3.5" /> BrainOS documentation</div>
       <h1 className="text-4xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">Guides for your workspace.</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-600">Setup, everyday workflows, AI configuration, privacy, and troubleshooting in one place.</p>
     </div>
@@ -171,10 +171,10 @@ export default function DocsContent({ docs }: { docs: DocumentationFile[] }) {
         <nav ref={navigationRef} aria-label="Documentation sections" className="max-h-[65vh] space-y-1 overflow-y-auto pr-1">
           {navigation.map(({ doc, sections }) => <div key={doc.slug}>
             <div className="flex items-center rounded-md hover:bg-white">
-              <a href={`#${doc.slug}`} aria-current={activeId === doc.slug ? "location" : undefined} className={`min-w-0 flex-1 rounded-md px-3 py-2 text-sm font-semibold transition ${activeId === doc.slug ? "bg-[#edf2dc] text-[#496000]" : "text-neutral-800 hover:text-[#587000]"}`}>{doc.title}</a>
+              <a href={`#${doc.slug}`} aria-current={activeId === doc.slug ? "location" : undefined} className={`min-w-0 flex-1 rounded-md px-3 py-2 text-sm font-semibold transition ${activeId === doc.slug ? "bg-[#edf2dc] text-brand-olive-strong" : "text-neutral-800 hover:text-brand-olive"}`}>{doc.title}</a>
               <button onClick={() => toggleDoc(doc.slug)} aria-label={`${openDocs.has(doc.slug) ? "Collapse" : "Expand"} ${doc.title}`} className="rounded p-2 text-neutral-500 hover:text-neutral-950">{openDocs.has(doc.slug) ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>
             </div>
-            {openDocs.has(doc.slug) && <div className="mb-2 ml-3 border-l border-neutral-200 pl-2">{sections.filter((section) => !query || section.title.toLowerCase().includes(query.toLowerCase()) || doc.title.toLowerCase().includes(query.toLowerCase())).map((section) => <a key={section.id} href={`#${section.id}`} aria-current={activeId === section.id ? "location" : undefined} className={`block rounded-md py-1.5 pr-2 text-[13px] leading-5 transition ${section.level === 3 ? "pl-5" : "pl-3"} ${activeId === section.id ? "bg-[#edf2dc] font-semibold text-[#496000]" : "text-neutral-500 hover:bg-white hover:text-neutral-950"}`}>{section.title}</a>)}</div>}
+            {openDocs.has(doc.slug) && <div className="mb-2 ml-3 border-l border-neutral-200 pl-2">{sections.filter((section) => !query || section.title.toLowerCase().includes(query.toLowerCase()) || doc.title.toLowerCase().includes(query.toLowerCase())).map((section) => <a key={section.id} href={`#${section.id}`} aria-current={activeId === section.id ? "location" : undefined} className={`block rounded-md py-1.5 pr-2 text-[13px] leading-5 transition ${section.level === 3 ? "pl-5" : "pl-3"} ${activeId === section.id ? "bg-[#edf2dc] font-semibold text-brand-olive-strong" : "text-neutral-500 hover:bg-white hover:text-neutral-950"}`}>{section.title}</a>)}</div>}
           </div>)}
           {navigation.length === 0 && <p className="px-3 py-3 text-sm text-neutral-500">No matching sections.</p>}
         </nav>

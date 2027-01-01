@@ -26,11 +26,11 @@ export default function Download() {
   return (
     <section
       id="download"
-      className="w-full bg-[#0a0a08] px-6 py-20 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-16 lg:px-24"
+      className="w-full bg-brand-ink px-6 py-20 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-16 lg:px-24"
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-14">
-          <div className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">
+          <div className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-lime">
             04 / DOWNLOAD
           </div>
 
@@ -50,15 +50,15 @@ export default function Download() {
             <Link
               href={`/download/${slug}`}
               key={name}
-              className="group flex min-h-64 flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#11110f] sm:p-9"
+              className="group flex min-h-64 flex-col justify-between p-7 transition-colors duration-300 hover:bg-brand-surface sm:p-9"
             >
               <div className="flex items-start justify-between">
                 <Icon
                   aria-hidden="true"
-                  className="h-7 w-7 text-zinc-300 transition-colors group-hover:text-[#e6ff6a]"
+                  className="h-7 w-7 text-zinc-300 transition-colors group-hover:text-brand-lime"
                   strokeWidth={1.6}
                 />
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-zinc-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#e6ff6a]" />
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-zinc-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-lime" />
               </div>
 
               <div className="mt-12">

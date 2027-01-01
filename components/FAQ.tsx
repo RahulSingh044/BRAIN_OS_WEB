@@ -72,7 +72,7 @@ export default function FAQ({ pageTitle = false }: { pageTitle?: boolean }) {
         <section
             id="faq"
             aria-labelledby="faq-heading"
-            className="w-full scroll-mt-24 bg-[#11110f] px-6 pb-20 pt-32 font-sans text-zinc-100 selection:bg-[#e6ff6a] selection:text-black md:px-16 md:pt-36 lg:px-24"
+            className="w-full scroll-mt-24 bg-brand-surface px-6 pb-20 pt-32 font-sans text-zinc-100 selection:bg-brand-lime selection:text-black md:px-16 md:pt-36 lg:px-24"
         >
             <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-5 lg:gap-16 translate-y-8">
                 <div className="lg:col-span-2">
@@ -81,7 +81,7 @@ export default function FAQ({ pageTitle = false }: { pageTitle?: boolean }) {
                             Brain OS FAQ
                         </h1>
                     )}
-                    <p className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#e6ff6a]">
+                    <p className="mb-4 text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-lime">
                         FAQ
                     </p>
                     <h2
@@ -99,11 +99,11 @@ export default function FAQ({ pageTitle = false }: { pageTitle?: boolean }) {
                 <div className="divide-y divide-zinc-800 border-y border-zinc-800 lg:col-span-3">
                     {faqItems.map(({ question, answer }) => (
                         <details key={question} className="group">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-medium text-zinc-200 transition-colors hover:text-[#e6ff6a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e6ff6a] sm:py-6 sm:text-lg [&::-webkit-details-marker]:hidden">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-base font-medium text-zinc-200 transition-colors hover:text-brand-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-lime sm:py-6 sm:text-lg [&::-webkit-details-marker]:hidden">
                                 {question}
                                 <Plus
                                     aria-hidden="true"
-                                    className="h-5 w-5 shrink-0 text-[#e6ff6a] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                                    className="h-5 w-5 shrink-0 text-brand-lime transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
                                 />
                             </summary>
                             <p className="max-w-2xl pb-6 pr-8 text-sm leading-relaxed text-zinc-400 sm:text-base">
