@@ -15,7 +15,13 @@ const navigationGroups = [
       { href: "/download", label: "Download" },
     ],
   },
-  { label: "Resources", links: [{ href: "/docs", label: "Docs" }] },
+  {
+    label: "Resources",
+    links: [
+      { href: "/docs", label: "Docs" },
+      { href: "/browser-extension", label: "Browser extension" },
+    ],
+  },
   {
     label: "Company",
     links: [

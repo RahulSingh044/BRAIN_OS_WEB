@@ -4,6 +4,7 @@ import { canonicalUrl } from "@/lib/seo";
 const publicRoutes = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/browser-extension", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/docs", priority: 0.9, changeFrequency: "weekly" },
   { path: "/download", priority: 0.8, changeFrequency: "monthly" },

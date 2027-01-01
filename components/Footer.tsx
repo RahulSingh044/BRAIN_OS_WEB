@@ -61,7 +61,7 @@ export default function BrainOSFooter() {
               </li>
               <li>
                 <Link
-                  href="/#chrome-extension"
+                  href="/browser-extension"
                   className="hover:underline hover:opacity-100 opacity-90 transition-opacity"
                 >
                   Chrome Extension
